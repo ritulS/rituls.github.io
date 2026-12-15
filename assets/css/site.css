@@ -237,29 +237,6 @@ strong { font-weight: 600; }
   -webkit-hyphens: manual;
 }
 .intro-statement em { color: var(--ut); }
-.intro-main p.intro-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.4rem;
-  text-align: left;
-}
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1.4rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--entry);
-  color: var(--primary);
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-.button:hover { color: var(--primary); border-color: var(--secondary); }
-.button-primary { background: var(--primary); border-color: var(--primary); color: var(--bg); }
-.button-primary:hover { color: var(--bg); opacity: 0.88; }
 .intro-main .goal {
   text-decoration: underline;
   text-decoration-color: var(--ut);
