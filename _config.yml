@@ -1,18 +1,18 @@
 title: Ritul Satish
-description: PhD student at UT Austin working on agent memory, reasoning and inference for LLM agents.
+description: "PhD student at UT Austin studying how science and society should work when AI does the thinking: epistemology of AI, AI scientists, verifiable reasoning, scalable oversight and AI safety."
 url: https://rituls.github.io
 baseurl: ""
 lang: en
 
 author:
   name: Ritul Satish
-  email: ritulsatish@gmail.com
+  email: ritul@utexas.edu
 
 # Shown in the footer and on the home page. Leave a value empty to hide it.
 links:
   github: https://github.com/ritulS
   linkedin: https://www.linkedin.com/in/ritul-s-25121a147/
-  scholar:
+  scholar: https://scholar.google.com/citations?user=0NG3uSEAAAAJ
 
 cv: /files/ritul_phd_resume.pdf
 
