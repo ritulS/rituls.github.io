@@ -274,7 +274,7 @@ strong { font-weight: 600; }
 /* the landing fills the first screen and ends on the line that leads into the two topics */
 .landing { display: flex; flex-direction: column; min-height: calc(100vh - 7.2rem); min-height: calc(100svh - 7.2rem); }
 .landing .intro { margin: auto 0; }
-.landing-lead { margin: 1.5rem 0 0; text-align: center; text-wrap: balance; font: 400 1.9rem/1.35 "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
+.landing-lead { margin: 1.5rem 0 0; text-align: center; text-wrap: balance; font: 400 1.7rem/1.35 "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
 .landing-lead em {
   color: var(--ut);
   padding-bottom: 0.08em;
