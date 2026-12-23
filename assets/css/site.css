@@ -6,6 +6,12 @@
   --secondary: rgb(108, 108, 108);
   --border: rgb(230, 230, 230);
   --ut: #bf5700;
+  --bad: #b3261e;
+  --bad-soft: #f6cdc8;
+  --visited: #e2e2e2;
+  --warn-soft: #fcf1cf;
+  --good: #27703a;
+  --good-soft: #e0f0e2;
   --accent: #b34f00;
   --hover: #d9782d;
   --accent-soft: #f6e0cf;
@@ -28,6 +34,12 @@
     --secondary: rgb(155, 156, 157);
     --border: rgb(58, 58, 62);
     --ut: #d9681a;
+    --bad: #ec6a5e;
+    --bad-soft: rgb(98, 42, 37);
+    --visited: rgb(66, 66, 72);
+    --warn-soft: rgb(70, 59, 28);
+    --good: #74c78a;
+    --good-soft: rgb(30, 56, 38);
     --accent: #f0904a;
     --hover: #f6b07c;
     --accent-soft: rgb(84, 52, 30);
@@ -75,7 +87,8 @@ a:hover { color: var(--hover); text-decoration-color: currentColor; }
 h1, h2, h3 { line-height: 1.3; font-weight: 700; }
 h1 { font-size: 2rem; margin: 0 0 1rem; }
 h2 { font-size: 1.5rem; margin: 0 0 1rem; }
-main > section > h2::after {
+main > section > h2::after,
+.topic h2::after {
   content: "";
   display: block;
   width: 2.25rem;
@@ -250,7 +263,167 @@ strong { font-weight: 600; }
   hyphens: manual;
   -webkit-hyphens: manual;
 }
-.intro-statement em { color: var(--ut); }
+.intro-statement em {
+  color: var(--ut);
+  padding-bottom: 0.1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7C60 2 130 3 298 5M298 5C200 5 120 7 40 10' fill='none' stroke='%23d9681a' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 100% 0.2em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* the landing fills the first screen and ends on the line that leads into the two topics */
+.landing { display: flex; flex-direction: column; min-height: calc(100vh - 7.2rem); min-height: calc(100svh - 7.2rem); }
+.landing .intro { margin: auto 0; }
+.landing-lead { margin: 1.5rem 0 0; text-align: center; text-wrap: balance; font: 400 1.9rem/1.35 "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
+.landing-lead em {
+  color: var(--ut);
+  padding-bottom: 0.08em;
+  background: linear-gradient(var(--ut), var(--ut)) left bottom / 100% 2px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 0.2rem;
+  margin: 0.4rem 0 0;
+  padding: 0.3rem 1rem 1.1rem;
+  color: var(--accent);
+  font: italic 400 1.1rem/1.2 "Newsreader", Georgia, serif;
+  text-decoration: none;
+  transition: opacity 0.5s ease;
+}
+.scroll-cue.is-hidden:not(:focus-visible) { opacity: 0; }
+.scroll-cue svg { width: 1.2rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .scroll-cue svg { animation: cue-bob 1.6s ease-in-out infinite; }
+  .scroll-cue.is-done svg { animation: none; }
+  .landing-lead em { animation: draw-line 0.7s ease-out 0.6s backwards; }
+  .landing-lead em + em { animation-delay: 1.3s; }
+  .pair { transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+  .pair.is-waiting { opacity: 0; transform: translateY(28px); }
+}
+@keyframes cue-bob { 50% { transform: translateY(8px); } }
+@keyframes draw-line { from { background-size: 0 2px; } }
+
+/* handwritten-style note above the portrait */
+.portrait-note {
+  position: absolute;
+  left: 0.75rem;
+  bottom: calc(100% + 0.5rem);
+  margin: 0;
+  color: var(--accent);
+  font: italic 400 1.1rem/1.2 "Newsreader", Georgia, serif;
+  white-space: nowrap;
+}
+.portrait-note svg {
+  position: absolute;
+  left: calc(100% + 0.4rem);
+  top: 0.35rem;
+  width: 2rem;
+  height: 1.7rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ut);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the two research topics as equal halves: text row and figure row line up across both */
+html { overflow-x: clip; }
+.pair {
+  --bleed: max(1.25rem, calc((100vw - var(--measure)) / 2 + 1.25rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 4rem;
+  scroll-margin-top: 3rem;
+}
+.pair:focus { outline: none; }
+.topic { display: grid; grid-row: 1 / span 2; grid-column: 1; grid-template-rows: subgrid; row-gap: 2rem; align-items: start; }
+.topic.game { grid-column: 2; }
+.topic h2 { text-wrap: balance; font: 500 2.1rem/1.15 "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
+.topic p { margin: 0; }
+.topic .kicker { margin-bottom: 0.25rem; color: var(--accent); font: italic 400 1.25rem/1.3 "Newsreader", Georgia, serif; }
+main > .pair + section { margin-top: 5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* mirror image of the game figure: labels face the middle (rtl column order), the trust column runs off the left edge of the window */
+.matrix-fig {
+  display: flow-root;
+  margin: -1rem 0 0 calc(-1 * var(--bleed));
+  padding: 1rem 0 0 var(--bleed);
+}
+.matrix { direction: rtl; }
+.matrix th, .matrix td { direction: ltr; }
+
+/* Knowledge is green and circled: the goal. The trust column, Luck amber and Fooled red, is the failure that grows as models scale */
+.matrix { width: calc(100% + 16px); margin: -16px -8px -8px; border-collapse: separate; border-spacing: 8px; table-layout: fixed; }
+.matrix tr > :first-child { width: 90px; }
+.matrix thead th { height: 44px; vertical-align: bottom; }
+.matrix th { padding: 0 2px; font-size: 0.875rem; font-weight: 600; line-height: 1.35; text-align: left; }
+.matrix tbody th { padding: 0.95rem 0 0 4px; vertical-align: top; }
+.matrix tbody td { height: 152px; padding: 0.75rem 0.8rem; border: 1.5px solid var(--primary); border-radius: 10px; background: var(--entry); vertical-align: top; }
+.matrix b { display: block; font: 500 1.4rem/1.25 "Newsreader", Georgia, serif; }
+.matrix td span { display: block; margin-top: 0.15rem; color: var(--secondary); font-size: 0.875rem; line-height: 1.35; }
+.matrix .trusts { --band: var(--warn-soft); position: relative; z-index: 0; border-color: transparent; background: none; }
+.matrix .trusts::before { content: ""; position: absolute; z-index: -1; inset: -1.5px -1.5px -1.5px calc(-1 * var(--bleed) - 1.5px); border-radius: 0 10px 10px 0; background: linear-gradient(90deg, transparent, var(--band) calc(var(--bleed) + 6rem)); }
+.matrix .trusts span { color: var(--primary); }
+.matrix .fooled { --band: var(--bad-soft); }
+.matrix .fooled b { color: var(--bad); font-size: 1.7rem; line-height: 1.15; }
+.matrix .note { display: block; margin-bottom: 0.1rem; color: var(--bad); font: italic 400 1.1rem/1.2 "Newsreader", Georgia, serif; }
+.matrix svg { width: 1.6rem; height: 0.8rem; margin-right: 0.35rem; fill: none; stroke: var(--bad); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.matrix .target { border: 2.5px solid var(--good); background: var(--good-soft); }
+.matrix .target svg, .matrix .goal svg { stroke: var(--good); }
+.matrix .target b { position: relative; width: fit-content; color: var(--good); }
+.matrix .target svg { position: absolute; left: -0.6rem; top: -0.3rem; width: calc(100% + 1.2rem); height: calc(100% + 0.65rem); margin: 0; }
+.matrix .target path { vector-effect: non-scaling-stroke; }
+.matrix .target span { margin-top: 0.45rem; color: var(--primary); }
+.matrix .goal { position: relative; padding: 0; vertical-align: bottom; }
+.matrix .goal .note { margin: 0; padding-left: 1.25rem; color: var(--good); }
+.matrix .goal svg { position: absolute; z-index: 1; left: -0.8rem; bottom: -0.75rem; width: 1.9rem; height: 1.7rem; margin: 0; transform: scaleX(-1); }
+
+/* open-ended game: the grid runs off the right edge of the window */
+.game-fig { position: relative; margin-right: calc(-1 * var(--bleed)); overflow: hidden; }
+.grid-labels { position: absolute; z-index: 1; top: 0; left: 0; }
+.grid-fade {
+  --clear: 24rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 max(60%, var(--clear)), transparent);
+  mask-image: linear-gradient(90deg, #000 max(60%, var(--clear)), transparent);
+}
+.grid-fig { display: block; max-width: none; font-family: var(--sans); font-size: 14px; fill: var(--primary); }
+.grid-fig .fig-note { fill: var(--secondary); font: italic 400 18px "Newsreader", Georgia, serif; }
+.grid-fig .goal { fill: var(--good); }
+.grid-fig .hd { font-weight: 600; }
+.grid-fig .hd.b { fill: var(--accent); }
+.grid-fig .hd.un { fill: var(--primary); }
+.grid-fig .cell { fill: none; stroke: var(--secondary); stroke-opacity: 0.45; stroke-dasharray: 3 5; }
+.grid-fig .known, .grid-fig .found { fill: var(--entry); stroke-opacity: 1; stroke-dasharray: none; }
+.grid-fig .known { stroke: var(--primary); stroke-width: 1.5; }
+.grid-fig .found { fill: var(--visited); stroke: none; }
+.grid-fig .pay { font: 500 20px "Newsreader", Georgia, serif; }
+.grid-fig .pay .b { fill: var(--accent); }
+.grid-fig .unknown { fill: var(--secondary); fill-opacity: 0.75; }
+.grid-fig .move { fill: none; stroke: var(--primary); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1 2; }
+.grid-fig .move.b { stroke: var(--ut); }
+.grid-fig .start { fill: var(--primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-armed .move, .is-armed .found { opacity: 0; }
+  .is-playing .move { animation: game-move var(--s) linear var(--d) both; }
+  .is-playing .found { animation: game-found 0.35s ease-out var(--d) both; }
+}
+@keyframes game-move { 0% { stroke-dashoffset: 1; stroke-opacity: 0; } 1% { stroke-opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes game-found { from { opacity: 0; } }
+@media (max-width: 60rem) {
+  .pair { grid-template-columns: minmax(0, 1fr); row-gap: 4rem; }
+  .topic, .topic.game { display: block; grid-area: auto; }
+  .topic-text { max-width: 40rem; margin-bottom: 1.75rem; }
+}
+
 .intro-main .goal {
   text-decoration: underline;
   text-decoration-color: var(--ut);
@@ -411,19 +584,59 @@ pre {
 .back { margin-top: 3rem; font-size: 0.94rem; }
 
 /* ---------- small screens ---------- */
-@media (max-width: 36rem) {
-  .site-header { padding-top: 1.25rem; padding-bottom: 2rem; }
-  .site-header nav { gap: 0.15rem; }
-  .site-header nav a { padding: 0.3rem 0.5rem; }
-  .intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (max-width: 52rem) {
+  .intro { grid-template-columns: minmax(0, 40rem); gap: 1.5rem; }
   .intro-aside { display: contents; }
   .portrait-frame { justify-self: center; order: 1; margin-bottom: 0.6rem; }
   .portrait-frame::before { transform: translate(10px, 10px); }
   .intro-main { order: 2; }
   .intro .social-icons { order: 3; margin-top: -0.25rem; }
   .portrait { width: 260px; height: 260px; }
+}
+
+/* short laptop windows: tighten the landing so the lead line and scroll cue stay on screen */
+@media (min-width: 60.01rem) and (max-height: 44rem) {
+  body:has(.landing) .site-header { padding-bottom: 1.25rem; }
+  .landing { min-height: calc(100svh - 5.7rem); }
+  .landing-lead { margin-top: 0.75rem; }
+  .portrait { width: 300px; height: 300px; }
+  .intro-name { font-size: 2.8rem; }
+  .intro-main p { line-height: 1.5; }
+  .intro-main p.intro-statement { font-size: 2.1rem; line-height: 1.14; }
+}
+
+@media (max-width: 36rem) {
+  .site-header { padding-top: 1.25rem; padding-bottom: 2rem; }
+  .site-header nav { gap: 0.15rem; }
+  .site-header nav a { padding: 0.3rem 0.5rem; }
   .intro-name { font-size: 2.7rem; margin-bottom: 0.4rem; }
   .intro-main p.intro-statement { font-size: 2rem; }
+  .landing-lead { font-size: 1.7rem; }
   .intro-main p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   .post-list li { grid-template-columns: 1fr; gap: 0; margin-bottom: 0.9rem; }
+  .portrait-note { font-size: 1rem; bottom: calc(100% + 0.3rem); }
+  .grid-fig { width: 1220px; height: auto; }
+  .grid-fade { --clear: 19rem; }
+  .grid-fig .opt { display: none; }
+  .matrix { width: calc(100% + 12px); margin: -12px -6px -6px; border-spacing: 6px; }
+  .matrix tr > :first-child { width: 4.4rem; }
+  .matrix th { font-size: 0.8rem; }
+  .matrix tbody td { padding: 0.7rem 0.7rem; }
+  .matrix b { font-size: 1.2rem; }
+  .matrix .fooled b { font-size: 1.5rem; }
+  .matrix .note { font-size: 1rem; }
+  .matrix .target svg { left: -0.4rem; width: calc(100% + 0.8rem); }
+  .matrix .goal .note { padding-left: 0.8rem; }
+  .matrix .goal svg { left: -0.65rem; width: 1.4rem; height: 1.3rem; }
+}
+
+@media (max-width: 22rem) {
+  .matrix tbody td { padding: 0.6rem 0.5rem; }
+  .matrix b { font-size: 1.05rem; }
+  .matrix .target svg { left: -0.25rem; width: calc(100% + 0.5rem); }
+}
+
+/* narrow two-column windows: no room for the full label over the open grid */
+@media (min-width: 60.01rem) and (max-width: 67rem) {
+  .grid-fig .opt { display: none; }
 }

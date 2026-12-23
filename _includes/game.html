@@ -1,0 +1,182 @@
+<div class="topic game">
+  <div class="topic-text">
+    <p class="kicker">rules for many</p>
+    <h2>Algorithmic game theory</h2>
+    <p>
+      AI agents will soon deal with each other at machine speed, much as internet providers already do
+      through BGP. I design <strong>mechanisms</strong>: rules that hold up even when the strategy
+      space is undefined.
+    </p>
+  </div>
+  <div class="game-fig">
+    <svg class="grid-fig grid-labels" viewBox="0 0 1504 366" width="1504" height="366" aria-hidden="true">
+<text class="fig-note" x="104" y="16">the textbook game</text>
+<text class="fig-note goal"><tspan x="308" y="16">design for this</tspan><tspan class="opt"> too</tspan>!</text>
+<text class="hd b" x="106" y="41">B cooperates</text>
+<text class="hd b" x="206" y="41">B defects</text>
+<text class="hd b un" x="306" y="41"><tspan class="opt">strategy space is </tspan>undefined</text>
+    </svg>
+    <div class="grid-fade">
+    <svg class="grid-fig" viewBox="0 0 1504 366" width="1504" height="366" role="img" aria-label="A two-by-two textbook game between agents A and B sits in the corner of a much larger grid where the strategy space is undefined and payoffs are unknown. A path of alternating moves leaves the textbook game and runs off the edge. The mechanisms have to hold there too.">
+<text class="hd a" x="92" y="93" text-anchor="end">A cooperates</text>
+<text class="hd a" x="92" y="173" text-anchor="end">A defects</text>
+<text class="hd a un" x="92" y="293" text-anchor="end">undefined</text>
+<rect class="cell known" x="104" y="52" width="92" height="72" rx="10"/><text class="pay" x="116" y="78"><tspan class="a">3</tspan>, <tspan class="b">3</tspan></text>
+<rect class="cell known" x="204" y="52" width="92" height="72" rx="10"/><text class="pay" x="216" y="78"><tspan class="a">0</tspan>, <tspan class="b">5</tspan></text>
+<rect class="cell" x="304" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="404" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="504" y="52" width="92" height="72" rx="10"/>
+<rect class="cell found" x="504" y="52" width="92" height="72" rx="10" style="--d:3.99s"/>
+<rect class="cell" x="604" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="704" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="804" y="52" width="92" height="72" rx="10"/>
+<rect class="cell found" x="804" y="52" width="92" height="72" rx="10" style="--d:4.06s"/>
+<rect class="cell" x="904" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="1004" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="1104" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="1204" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="1304" y="52" width="92" height="72" rx="10"/>
+<rect class="cell" x="1404" y="52" width="92" height="72" rx="10"/>
+<rect class="cell known" x="104" y="132" width="92" height="72" rx="10"/><text class="pay" x="116" y="158"><tspan class="a">5</tspan>, <tspan class="b">0</tspan></text>
+<rect class="cell known" x="204" y="132" width="92" height="72" rx="10"/><text class="pay" x="216" y="158"><tspan class="a">1</tspan>, <tspan class="b">1</tspan></text>
+<rect class="cell" x="304" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="404" y="132" width="92" height="72" rx="10"/>
+<rect class="cell found" x="404" y="132" width="92" height="72" rx="10" style="--d:2.55s"/>
+<rect class="cell" x="504" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="604" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="704" y="132" width="92" height="72" rx="10"/>
+<rect class="cell found" x="704" y="132" width="92" height="72" rx="10" style="--d:4.27s"/>
+<rect class="cell" x="804" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="904" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="1004" y="132" width="92" height="72" rx="10"/>
+<rect class="cell found" x="1004" y="132" width="92" height="72" rx="10" style="--d:4.34s"/>
+<rect class="cell" x="1104" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="1204" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="1304" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="1404" y="132" width="92" height="72" rx="10"/>
+<rect class="cell" x="104" y="212" width="92" height="72" rx="10"/>
+<rect class="cell" x="204" y="212" width="92" height="72" rx="10"/>
+<rect class="cell" x="304" y="212" width="92" height="72" rx="10"/>
+<rect class="cell found" x="304" y="212" width="92" height="72" rx="10" style="--d:3.51s"/>
+<rect class="cell" x="404" y="212" width="92" height="72" rx="10"/>
+<rect class="cell" x="504" y="212" width="92" height="72" rx="10"/>
+<rect class="cell" x="604" y="212" width="92" height="72" rx="10"/>
+<rect class="cell found" x="604" y="212" width="92" height="72" rx="10" style="--d:3.67s"/>
+<rect class="cell" x="704" y="212" width="92" height="72" rx="10"/>
+<rect class="cell found" x="704" y="212" width="92" height="72" rx="10" style="--d:4.20s"/>
+<rect class="cell" x="804" y="212" width="92" height="72" rx="10"/>
+<rect class="cell found" x="804" y="212" width="92" height="72" rx="10" style="--d:4.13s"/>
+<rect class="cell" x="904" y="212" width="92" height="72" rx="10"/>
+<rect class="cell found" x="904" y="212" width="92" height="72" rx="10" style="--d:4.55s"/>
+<rect class="cell" x="1004" y="212" width="92" height="72" rx="10"/>
+<rect class="cell" x="1104" y="212" width="92" height="72" rx="10"/>
+<rect class="cell" x="1204" y="212" width="92" height="72" rx="10"/>
+<rect class="cell" x="1304" y="212" width="92" height="72" rx="10"/>
+<rect class="cell" x="1404" y="212" width="92" height="72" rx="10"/>
+<rect class="cell found" x="1404" y="212" width="92" height="72" rx="10" style="--d:4.62s"/>
+<rect class="cell" x="104" y="292" width="92" height="72" rx="10"/>
+<rect class="cell" x="204" y="292" width="92" height="72" rx="10"/>
+<rect class="cell" x="304" y="292" width="92" height="72" rx="10"/>
+<rect class="cell found" x="304" y="292" width="92" height="72" rx="10" style="--d:3.30s"/>
+<rect class="cell" x="404" y="292" width="92" height="72" rx="10"/>
+<rect class="cell found" x="404" y="292" width="92" height="72" rx="10" style="--d:3.05s"/>
+<rect class="cell" x="504" y="292" width="92" height="72" rx="10"/>
+<rect class="cell found" x="504" y="292" width="92" height="72" rx="10" style="--d:3.90s"/>
+<rect class="cell" x="604" y="292" width="92" height="72" rx="10"/>
+<rect class="cell found" x="604" y="292" width="92" height="72" rx="10" style="--d:3.80s"/>
+<rect class="cell" x="704" y="292" width="92" height="72" rx="10"/>
+<rect class="cell" x="804" y="292" width="92" height="72" rx="10"/>
+<rect class="cell" x="904" y="292" width="92" height="72" rx="10"/>
+<rect class="cell found" x="904" y="292" width="92" height="72" rx="10" style="--d:4.48s"/>
+<rect class="cell" x="1004" y="292" width="92" height="72" rx="10"/>
+<rect class="cell found" x="1004" y="292" width="92" height="72" rx="10" style="--d:4.41s"/>
+<rect class="cell" x="1104" y="292" width="92" height="72" rx="10"/>
+<rect class="cell" x="1204" y="292" width="92" height="72" rx="10"/>
+<rect class="cell" x="1304" y="292" width="92" height="72" rx="10"/>
+<rect class="cell" x="1404" y="292" width="92" height="72" rx="10"/>
+<text class="pay unknown" x="316" y="78">?, ?</text>
+<text class="pay unknown" x="416" y="78">?, ?</text>
+<text class="pay unknown" x="516" y="78">?, ?</text>
+<text class="pay unknown" x="616" y="78">?, ?</text>
+<text class="pay unknown" x="716" y="78">?, ?</text>
+<text class="pay unknown" x="816" y="78">?, ?</text>
+<text class="pay unknown" x="916" y="78">?, ?</text>
+<text class="pay unknown" x="1016" y="78">?, ?</text>
+<text class="pay unknown" x="1116" y="78">?, ?</text>
+<text class="pay unknown" x="1216" y="78">?, ?</text>
+<text class="pay unknown" x="1316" y="78">?, ?</text>
+<text class="pay unknown" x="1416" y="78">?, ?</text>
+<text class="pay unknown" x="316" y="158">?, ?</text>
+<text class="pay unknown" x="416" y="158">?, ?</text>
+<text class="pay unknown" x="516" y="158">?, ?</text>
+<text class="pay unknown" x="616" y="158">?, ?</text>
+<text class="pay unknown" x="716" y="158">?, ?</text>
+<text class="pay unknown" x="816" y="158">?, ?</text>
+<text class="pay unknown" x="916" y="158">?, ?</text>
+<text class="pay unknown" x="1016" y="158">?, ?</text>
+<text class="pay unknown" x="1116" y="158">?, ?</text>
+<text class="pay unknown" x="1216" y="158">?, ?</text>
+<text class="pay unknown" x="1316" y="158">?, ?</text>
+<text class="pay unknown" x="1416" y="158">?, ?</text>
+<text class="pay unknown" x="116" y="238">?, ?</text>
+<text class="pay unknown" x="216" y="238">?, ?</text>
+<text class="pay unknown" x="316" y="238">?, ?</text>
+<text class="pay unknown" x="416" y="238">?, ?</text>
+<text class="pay unknown" x="516" y="238">?, ?</text>
+<text class="pay unknown" x="616" y="238">?, ?</text>
+<text class="pay unknown" x="716" y="238">?, ?</text>
+<text class="pay unknown" x="816" y="238">?, ?</text>
+<text class="pay unknown" x="916" y="238">?, ?</text>
+<text class="pay unknown" x="1016" y="238">?, ?</text>
+<text class="pay unknown" x="1116" y="238">?, ?</text>
+<text class="pay unknown" x="1216" y="238">?, ?</text>
+<text class="pay unknown" x="1316" y="238">?, ?</text>
+<text class="pay unknown" x="1416" y="238">?, ?</text>
+<text class="pay unknown" x="116" y="318">?, ?</text>
+<text class="pay unknown" x="216" y="318">?, ?</text>
+<text class="pay unknown" x="316" y="318">?, ?</text>
+<text class="pay unknown" x="416" y="318">?, ?</text>
+<text class="pay unknown" x="516" y="318">?, ?</text>
+<text class="pay unknown" x="616" y="318">?, ?</text>
+<text class="pay unknown" x="716" y="318">?, ?</text>
+<text class="pay unknown" x="816" y="318">?, ?</text>
+<text class="pay unknown" x="916" y="318">?, ?</text>
+<text class="pay unknown" x="1016" y="318">?, ?</text>
+<text class="pay unknown" x="1116" y="318">?, ?</text>
+<text class="pay unknown" x="1216" y="318">?, ?</text>
+<text class="pay unknown" x="1316" y="318">?, ?</text>
+<text class="pay unknown" x="1416" y="318">?, ?</text>
+<path class="move b" pathLength="1" d="M162 98L262 98" style="--d:0.50s;--s:0.62s"/>
+<path class="move a" pathLength="1" d="M262 98L262 178" style="--d:1.30s;--s:0.50s"/>
+<path class="move b" pathLength="1" d="M262 178L462 178" style="--d:1.98s;--s:0.40s"/>
+<path class="move a" pathLength="1" d="M462 178L462 338" style="--d:2.55s;--s:0.32s"/>
+<path class="move b" pathLength="1" d="M462 338L362 338" style="--d:3.05s;--s:0.25s"/>
+<path class="move a" pathLength="1" d="M362 338L362 258" style="--d:3.30s;--s:0.20s"/>
+<path class="move b" pathLength="1" d="M362 258L662 258" style="--d:3.51s;--s:0.16s"/>
+<path class="move a" pathLength="1" d="M662 258L662 338" style="--d:3.67s;--s:0.13s"/>
+<path class="move b" pathLength="1" d="M662 338L562 338" style="--d:3.80s;--s:0.10s"/>
+<path class="move a" pathLength="1" d="M562 338L562 98" style="--d:3.90s;--s:0.08s"/>
+<path class="move b" pathLength="1" d="M562 98L862 98" style="--d:3.99s;--s:0.07s"/>
+<path class="move a" pathLength="1" d="M862 98L862 258" style="--d:4.06s;--s:0.07s"/>
+<path class="move b" pathLength="1" d="M862 258L762 258" style="--d:4.13s;--s:0.07s"/>
+<path class="move a" pathLength="1" d="M762 258L762 178" style="--d:4.20s;--s:0.07s"/>
+<path class="move b" pathLength="1" d="M762 178L1062 178" style="--d:4.27s;--s:0.07s"/>
+<path class="move a" pathLength="1" d="M1062 178L1062 338" style="--d:4.34s;--s:0.07s"/>
+<path class="move b" pathLength="1" d="M1062 338L962 338" style="--d:4.41s;--s:0.07s"/>
+<path class="move a" pathLength="1" d="M962 338L962 258" style="--d:4.48s;--s:0.07s"/>
+<path class="move b" pathLength="1" d="M962 258L1462 258" style="--d:4.55s;--s:0.07s"/>
+<circle class="start" cx="162" cy="98" r="6"/>
+</svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var game = document.querySelector(".game");
+      if (!("IntersectionObserver" in window)) return;
+      game.classList.add("is-armed");
+      new IntersectionObserver(function (entries, self) {
+        if (entries[0].isIntersecting) { self.disconnect(); game.classList.replace("is-armed", "is-playing"); }
+      }, { threshold: 0.4 }).observe(game.querySelector(".game-fig"));
+    })();
+  </script>
+</div>

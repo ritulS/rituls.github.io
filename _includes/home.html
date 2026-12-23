@@ -1,6 +1,11 @@
-<section class="intro">
+<section class="landing">
+<div class="intro">
   <div class="intro-aside">
     <div class="portrait-frame">
+      <p class="note portrait-note">
+        human in the loop
+        <svg viewBox="0 0 40 34" aria-hidden="true"><path d="M3 6C20 2 32 10 31 30M23 21 31 31 38 20"/></svg>
+      </p>
       <img class="portrait" src="{{ '/images/profile.jpg' | relative_url }}" alt="Portrait of Ritul Satish" width="340" height="340">
     </div>
     {% include links.html %}
@@ -10,7 +15,7 @@
     <p class="intro-role">PhD Student <span aria-hidden="true">·</span> UT Austin</p>
     <p class="intro-statement">I study how <em>science and society</em> should work when AI does the thinking.</p>
     <p>
-      I work on the <strong>epistemology of AI</strong> and <strong>multi-agent systems</strong>. As AI moves toward
+      I work on the <strong>epistemology for AI</strong> and <strong>multi-agent systems</strong>. As AI moves toward
       autonomous science, I study how verifiable reasoning and scalable oversight can make
       its claims trustworthy, core problems in AI safety. Advised by
       <a href="https://www.cs.utexas.edu/~venkatar/index.html">Venkat Arun</a>.
@@ -25,6 +30,62 @@
       undergraduate degree in Computer Science is from <a href="https://www.ashoka.edu.in/department/department-of-cs/">Ashoka University</a>, India.
     </p>
   </div>
+</div>
+<p class="landing-lead">Before we hand AI the thinking, we need both: <em>a way to check one</em>, and <em>rules for many</em>.</p>
+<a class="scroll-cue" href="#both">Scroll to see both<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2C10.500 11 13 19 12 27M4 19 12 28 20 18.500"/></svg></a>
+<script>
+  (function () {
+    var cue = document.querySelector(".scroll-cue");
+    var both, frame;
+    var still = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // the arrow bobs until the visitor scrolls past it, finishes its last bob, then stays at rest
+    var scrolled = false;
+    function onScroll() {
+      var passed = cue.getBoundingClientRect().bottom < innerHeight * 0.75;
+      if (passed) scrolled = true;
+      cue.classList.toggle("is-hidden", passed);
+    }
+    addEventListener("scroll", onScroll, { passive: true });
+    cue.addEventListener("animationiteration", function () { if (scrolled) cue.classList.add("is-done"); });
+    onScroll();
+
+    // an eased glide down to the two blocks; any scroll input from the visitor takes over
+    function stop() { cancelAnimationFrame(frame); }
+    ["wheel", "touchstart", "keydown"].forEach(function (type) { addEventListener(type, stop, { passive: true }); });
+    cue.addEventListener("click", function (event) {
+      if (still.matches || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      stop();
+      var from = scrollY, start = null;
+      var to = both.offsetTop - parseFloat(getComputedStyle(both).scrollMarginTop);
+      history.pushState(null, "", cue.hash);
+      both.focus({ preventScroll: true });
+      frame = requestAnimationFrame(function step(now) {
+        if (start === null) start = now;
+        var t = Math.min((now - start) / 1100, 1);
+        var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+        scrollTo({ top: from + (to - from) * eased, behavior: "instant" });
+        if (t < 1) frame = requestAnimationFrame(step);
+      });
+    });
+
+    // the two blocks ease in as they arrive
+    document.addEventListener("DOMContentLoaded", function () {
+      both = document.getElementById("both");
+      if (still.matches || !("IntersectionObserver" in window)) return;
+      both.classList.add("is-waiting");
+      new IntersectionObserver(function (entries, self) {
+        if (entries[0].isIntersecting) { self.disconnect(); both.classList.remove("is-waiting"); }
+      }, { rootMargin: "0px 0px -15% 0px" }).observe(both);
+    });
+  })();
+</script>
+</section>
+
+<section class="pair" id="both" tabindex="-1">
+{% include epistemology.html %}
+{% include game.html %}
 </section>
 
 <section>
